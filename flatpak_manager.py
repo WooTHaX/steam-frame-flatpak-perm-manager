@@ -77,6 +77,22 @@ PERMISSIONS = [
         "disable_flag": "--nosocket=network",
         "check_str": "sockets=",
         "check_sub": "network"
+    },
+    {
+        "id": "socket_session_bus",
+        "name": "Session Bus Access",
+        "enable_flag": "--socket=session-bus",
+        "disable_flag": "--nosocket=session-bus",
+        "check_str": "sockets=",
+        "check_sub": "session-bus"
+    },
+    {
+        "id": "talk_name_secrets",
+        "name": "Secret Service / Keyring API Access",
+        "enable_flag": "--talk-name=org.freedesktop.secrets",
+        "disable_flag": "--notalk-name=org.freedesktop.secrets",
+        "check_str": "talk-name=",
+        "check_sub": "org.freedesktop.secrets"
     }
 ]
 
