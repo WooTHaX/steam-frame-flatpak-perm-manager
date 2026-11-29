@@ -90,9 +90,9 @@ PERMISSIONS = [
         "id": "talk_name_secrets",
         "name": "Secret Service / Keyring API Access",
         "enable_flag": "--talk-name=org.freedesktop.secrets",
-        "disable_flag": "--notalk-name=org.freedesktop.secrets",
-        "check_str": "talk-name=",
-        "check_sub": "org.freedesktop.secrets"
+        "disable_flag": "--no-talk-name=org.freedesktop.secrets",
+        "check_str": "org.freedesktop.secrets=",
+        "check_sub": "talk"
     }
 ]
 
@@ -129,8 +129,12 @@ def get_app_overrides(app_id):
 
 def check_permission_status(override_output, perm):
     for line in override_output.splitlines():
-        if perm["check_str"] in line and perm["check_sub"] in line:
-            if line.strip().startswith("no" + perm["check_str"]):
+        line_str = line.strip()
+        if perm["check_str"] in line_str and perm["check_sub"] in line_str:
+            # Check for negative prefixes like nosockets=, nofilesystem=, nodevice=, notalk-name=, etc.
+            # Also check for Flatpak negation syntax like '!' before the sub (e.g. sockets=!session-bus)
+            # or '=none' for session bus policies
+            if line_str.startswith("no") or "!" + perm["check_sub"] in line_str or "=none" in line_str:
                 return False
             return True
     return False
